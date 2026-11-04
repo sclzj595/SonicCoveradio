@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/png" href="/favicon.png" id="favicon" />
+    <script>
+      // 主题图标随 data-theme 同步：dark→深色图标，light→浅色图标
+      (function () {
+        function applyFavicon() {
+          var t = document.documentElement.getAttribute('data-theme') || 'dark';
+          var link = document.getElementById('favicon');
+          if (link) link.href = t === 'light' ? '/favicon-light.png' : '/favicon.png';
+        }
+        applyFavicon();
+        new MutationObserver(applyFavicon).observe(document.documentElement,
+          { attributes: true, attributeFilter: ['data-theme'] });
+      })();
+    </script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SonicCoveradio · 沉浸式音乐</title>
+    <script>
+      // 渲染前同步应用主题，避免 FOUC
+      (function () {
+        try {
+          var t = localStorage.getItem('soniccoveradio-theme');
+          if (t !== 'light' && t !== 'dark') t = 'dark';
+          document.documentElement.setAttribute('data-theme', t);
+        } catch (e) {
+          document.documentElement.setAttribute('data-theme', 'dark');
+        }
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="app"></div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

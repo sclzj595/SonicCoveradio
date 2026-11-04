@@ -1,0 +1,30 @@
+﻿﻿// SonicCoveradio 设计令牌
+:root {
+  --font-display: "Bricolage", "Noto Sans SC", system-ui, sans-serif;
+  --font-body: "Noto Sans SC", system-ui, sans-serif;
+  --font-brand: "Bricolage", "Noto Sans SC", system-ui, sans-serif;
+  --brand-orange: #ff6b35;
+  --brand-purple: #a855f7; --brand-purple-strong: #9333ea;
+  --space-1: 4px; --space-2: 8px; --space-3: 12px; --space-4: 16px;
+  --space-5: 20px; --space-6: 24px; --space-8: 32px; --space-10: 40px; --space-12: 48px; --space-14: 56px; --space-16: 64px;
+  --header-height: 64px; --player-height: 84px;
+  --radius-sm: 8px; --radius-md: 14px; --radius-lg: 20px; --radius-xl: 28px; --radius-pill: 999px;
+  --blur-glass: 18px;
+  --ease-out: cubic-bezier(0.22, 0.61, 0.36, 1); --dur-fast: 0.16s; --dur-base: 0.28s;
+}
+$font-display: var(--font-display);
+$font-body: var(--font-body);
+$font-brand: var(--font-brand);
+$brand-orange: var(--brand-orange);
+$brand-purple: var(--brand-purple); $brand-purple-strong: var(--brand-purple-strong);
+$grad-brand: linear-gradient(135deg, #ff6b35, #a855f7); $grad-brand-soft: linear-gradient(135deg, rgba(255,107,53,0.18), rgba(168,85,247,0.18));
+$space-1: var(--space-1); $space-2: var(--space-2); $space-3: var(--space-3); $space-4: var(--space-4);
+$space-5: var(--space-5); $space-6: var(--space-6); $space-8: var(--space-8); $space-10: var(--space-10); $space-12: var(--space-12); $space-14: var(--space-14); $space-16: var(--space-16);
+$header-height: var(--header-height); $player-height: var(--player-height);
+$radius-sm: var(--radius-sm); $radius-md: var(--radius-md); $radius-lg: var(--radius-lg); $radius-xl: var(--radius-xl); $radius-pill: var(--radius-pill);
+$blur-glass: var(--blur-glass);
+$ease-out: var(--ease-out); $dur-fast: var(--dur-fast); $dur-base: var(--dur-base);
+@mixin glass-card { background: var(--surface); border: 1px solid var(--surface-border); backdrop-filter: blur($blur-glass); -webkit-backdrop-filter: blur($blur-glass); border-radius: $radius-lg; }
+@mixin gradient-text { background: $grad-brand; -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; color: transparent; }
+@mixin focus-ring { outline: none; box-shadow: 0 0 0 3px rgba(168,85,247,0.35); }
+@mixin no-scrollbar { scrollbar-width: none; &::-webkit-scrollbar { display: none; } }

@@ -1,0 +1,55 @@
+// ============================================================
+// 暗色主题（默认）
+// ============================================================
+
+[data-theme='dark'] {
+  --bg: #0a0710;
+  --bg-elevated: #14101c;
+  --bg-deep: #060409;
+
+  --surface: rgba(255, 255, 255, 0.045);
+  --surface-strong: rgba(255, 255, 255, 0.07);
+  --surface-border: rgba(255, 255, 255, 0.09);
+  --surface-hover: rgba(255, 255, 255, 0.08);
+
+  --text: #f5f2fa;
+  --text-muted: #a39bb0;
+  --text-dim: #6b6478;
+
+  --brand-orange: #ff6b35;
+  --brand-purple: #a855f7;
+  --accent: #ff6b35;
+  --accent-soft: rgba(255, 107, 53, 0.16);
+  --purple-soft: rgba(168, 85, 247, 0.18);
+
+  --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.4);
+  --shadow-md: 0 8px 30px rgba(0, 0, 0, 0.45);
+  --shadow-lg: 0 18px 60px rgba(0, 0, 0, 0.55);
+  --shadow-glow: 0 10px 40px rgba(168, 85, 247, 0.28);
+
+  --border: rgba(255, 255, 255, 0.08);
+  --input-bg: rgba(255, 255, 255, 0.05);
+  --input-border: rgba(255, 255, 255, 0.12);
+
+  --scrollbar-thumb: rgba(255, 255, 255, 0.25);
+  --scrollbar-track: rgba(255, 255, 255, 0.03);
+
+  // 背景氛围光
+  --aura-1: radial-gradient(60% 50% at 15% 8%, rgba(255, 107, 53, 0.22) 0%, transparent 70%);
+  --aura-2: radial-gradient(55% 45% at 88% 12%, rgba(168, 85, 247, 0.22) 0%, transparent 70%);
+  --aura-3: radial-gradient(70% 60% at 50% 110%, rgba(168, 85, 247, 0.14) 0%, transparent 70%);
+
+  // === 全局组件 CSS 变量别名（兼容 --color-* 前缀） ===
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-hover: var(--surface-hover);
+  --color-surface-strong: var(--surface-strong);
+  --color-border-strong: var(--surface-border);
+  --color-border: var(--border);
+  --color-text-primary: var(--text);
+  --color-text-secondary: var(--text-muted);
+  --color-text-muted: var(--text-dim);
+  --color-primary: var(--accent);
+  --color-primary-soft: var(--accent-soft);
+  --gradient-brand: linear-gradient(135deg, var(--brand-orange) 0%, var(--brand-purple) 100%);
+}
