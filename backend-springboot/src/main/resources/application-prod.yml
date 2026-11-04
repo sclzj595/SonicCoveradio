@@ -1,0 +1,29 @@
+# ============================================================
+# 生产环境配置覆盖（敏感值由环境变量注入）
+# ============================================================
+spring:
+  datasource:
+    url: ${SPRING_DATASOURCE_URL}
+    username: ${SPRING_DATASOURCE_USERNAME}
+    password: ${SPRING_DATASOURCE_PASSWORD}
+  redis:
+    host: ${SPRING_REDIS_HOST}
+    port: ${SPRING_REDIS_PORT}
+    password: ${SPRING_REDIS_PASSWORD}
+
+vibemusic:
+  jwt:
+    secret: ${JWT_SECRET}
+  minio:
+    endpoint: ${MINIO_ENDPOINT}
+    access-key: ${MINIO_ACCESS_KEY}
+    secret-key: ${MINIO_SECRET_KEY}
+    public-base-url: ${MINIO_PUBLIC_BASE_URL}
+  netease-proxy:
+    base-url: ${NETEASE_PROXY_BASE_URL}
+    internal-token: ${NETEASE_PROXY_INTERNAL_TOKEN}
+
+logging:
+  level:
+    root: WARN
+    com.soniccoveradio: INFO

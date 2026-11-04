@@ -1,0 +1,26 @@
+# ============================================================
+# 开发环境配置覆盖（本地直连，无 Docker）
+# ============================================================
+spring:
+  datasource:
+    url: jdbc:mysql://127.0.0.1:3306/vibemusic?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai&useSSL=false&allowPublicKeyRetrieval=true
+    username: root
+    password: lzj595sc0314
+  redis:
+    host: 127.0.0.1
+    port: 6379
+    password:
+  # 开发环境 Flyway 配置：启用迁移，允许修复
+  flyway:
+    enabled: true
+    validate-on-migrate: false
+    clean-disabled: true
+
+vibemusic:
+  netease-proxy:
+    base-url: http://127.0.0.1:7000
+    internal-token: vibemusic-internal-token-change-me
+
+logging:
+  level:
+    com.soniccoveradio: DEBUG

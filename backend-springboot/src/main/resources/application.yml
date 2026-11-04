@@ -1,0 +1,130 @@
+# ============================================================
+# SonicCoveradio SpringBoot 主配置
+# ============================================================
+server:
+  port: 8081
+  address: 0.0.0.0
+  servlet:
+    context-path: /api
+  tomcat:
+    max-threads: 200
+    accept-count: 100
+
+spring:
+  profiles:
+    active: dev
+  application:
+    name: soniccoveradio-backend
+
+  # ---------- 数据源 ----------
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://${MYSQL_HOST:127.0.0.1}:${MYSQL_PORT:3306}/vibemusic?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai&useSSL=false&allowPublicKeyRetrieval=true
+    username: ${MYSQL_USER:vibemusic}
+    password: ${MYSQL_PASSWORD:vibemusic123}
+    hikari:
+      maximum-pool-size: 20
+      minimum-idle: 5
+      connection-timeout: 30000
+      idle-timeout: 600000
+
+  # ---------- Flyway 数据库迁移 ----------
+  flyway:
+    enabled: ${FLYWAY_ENABLED:false}
+    locations: classpath:db/migration
+    baseline-on-migrate: true
+    baseline-version: 0
+    validate-on-migrate: false
+    table: flyway_schema_history
+
+  # ---------- Redis ----------
+  redis:
+    host: ${REDIS_HOST:127.0.0.1}
+    port: ${REDIS_PORT:6379}
+    password: ${REDIS_PASSWORD:redis123}
+    database: ${REDIS_DB:0}
+    timeout: 5000ms
+    lettuce:
+      pool:
+        max-active: 16
+        max-idle: 8
+        min-idle: 2
+        max-wait: 3000ms
+
+  # ---------- JSON ----------
+  jackson:
+    date-format: yyyy-MM-dd HH:mm:ss
+    time-zone: Asia/Shanghai
+    default-property-inclusion: non_null
+
+# ---------- MyBatis-Plus ----------
+mybatis-plus:
+  mapper-locations: classpath*:/mapper/**/*.xml
+  type-aliases-package: com.soniccoveradio.entity.business,com.soniccoveradio.entity.netease
+  configuration:
+    map-underscore-to-camel-case: true
+    log-impl: org.apache.ibatis.logging.slf4j.Slf4jImpl
+  global-config:
+    db-config:
+      id-type: auto
+      logic-delete-field: isDeleted
+      logic-delete-value: 1
+      logic-not-delete-value: 0
+
+# ---------- SonicCoveradio 自定义配置 ----------
+vibemusic:
+  jwt:
+    secret: ${JWT_SECRET:vibemusic-jwt-secret-change-me-in-prod-please-32bytes}
+    access-token-ttl: 7200
+    refresh-token-ttl: 604800
+    header: Authorization
+    prefix: "Bearer "
+
+  minio:
+    endpoint: ${MINIO_ENDPOINT:http://127.0.0.1:9000}
+    access-key: ${MINIO_ACCESS_KEY:vibemusic}
+    secret-key: ${MINIO_SECRET_KEY:vibemusic123}
+    bucket: ${MINIO_BUCKET:vibemusic}
+    public-base-url: ${MINIO_PUBLIC_BASE_URL:http://127.0.0.1:9000}
+
+  netease-proxy:
+    base-url: ${NETEASE_PROXY_BASE_URL:http://127.0.0.1:7000}
+    internal-token: ${NETEASE_PROXY_INTERNAL_TOKEN:vibemusic-internal-token-change-me}
+    connect-timeout-ms: 3000
+    read-timeout-ms: 8000
+    sync-pool-core: 2
+    sync-pool-max: 4
+    sync-pool-queue: 100
+
+  play-sync:
+    poll-interval-ms: 5000
+    cache:
+      enabled: ${PLAY_SYNC_CACHE_ENABLED:true}
+
+  redis-search:
+    enabled: ${REDIS_SEARCH_ENABLED:false}
+
+  terminal:
+    header-name: Terminal-Type
+    allowed: web,qt,mini
+
+# ---------- 日志 ----------
+logging:
+  level:
+    root: INFO
+    com.soniccoveradio: DEBUG
+    com.soniccoveradio.mapper: TRACE
+    org.springframework.web: INFO
+    org.apache.catalina.connector: WARN
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss.SSS} [%thread] %-5level %logger{36} - %msg%n"
+
+# ---------- Actuator ----------
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
+  endpoint:
+    health:
+      show-details: when_authorized
