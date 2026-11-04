@@ -1,0 +1,8 @@
+{
+  "network": {
+    "host": "127.0.0.1",
+    "port": 8081,
+    "prefix": "/api",
+    "timeout": 30000
+  }
+}

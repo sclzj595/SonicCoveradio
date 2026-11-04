@@ -1,0 +1,19 @@
+client-qt-desktop\src\application\PlayerController.cpp:433 DEP-7 qMin/qMax/qBound — use (std::min)()/(std::max)()/std::clamp()
+client-qt-desktop\src\application\PlayerController.cpp:516 VAR-3 Direct brace initialization — prefer copy-init (var = {...}) for safety
+client-qt-desktop\src\ui\PlaylistWidget.cpp:9 ERR-9 QNetworkAccessManager without sslErrors handling
+client-qt-desktop\src\ui\PlaylistWidget.cpp:145 ERR-9 QNetworkAccessManager without sslErrors handling
+client-qt-desktop\src\ui\PlaylistWidget.cpp:154 ERR-3 QNetworkReply data read without prior error check
+client-qt-desktop\src\ui\SearchWidget.cpp:16 ERR-9 QNetworkAccessManager without sslErrors handling
+client-qt-desktop\src\ui\SearchWidget.cpp:276 ERR-9 QNetworkAccessManager without sslErrors handling
+client-qt-desktop\src\ui\SearchWidget.cpp:277 ERR-9 QNetworkAccessManager without sslErrors handling
+client-qt-desktop\src\ui\SearchWidget.cpp:376 DEP-7 qMin/qMax/qBound — use (std::min)()/(std::max)()/std::clamp()
+client-qt-desktop\src\ui\playbar\FullScreenLyricWidget.cpp:388 DEP-7 qMin/qMax/qBound — use (std::min)()/(std::max)()/std::clamp()
+client-qt-desktop\src\ui\playbar\FullScreenLyricWidget.cpp:434 DEP-7 qMin/qMax/qBound — use (std::min)()/(std::max)()/std::clamp()
+client-qt-desktop\src\ui\playbar\FullScreenLyricWidget.cpp:582 DEP-7 qMin/qMax/qBound — use (std::min)()/(std::max)()/std::clamp()
+client-qt-desktop\src\ui\playbar\FullScreenLyricWidget.cpp:670 PAT-7 QMap usage — verify copying is needed; std::map saves ~1.7KiB text
+client-qt-desktop\src\ui\playbar\FullScreenLyricWidget.cpp:678 DEP-7 qMin/qMax/qBound — use (std::min)()/(std::max)()/std::clamp()
+client-qt-desktop\src\ui\playbar\FullScreenLyricWidget.cpp:701 DEP-7 qMin/qMax/qBound — use (std::min)()/(std::max)()/std::clamp()
+client-qt-desktop\src\ui\playbar\FullScreenLyricWidget.cpp:702 DEP-7 qMin/qMax/qBound — use (std::min)()/(std::max)()/std::clamp()
+client-qt-desktop\src\ui\playbar\FullScreenLyricWidget.cpp:703 DEP-7 qMin/qMax/qBound — use (std::min)()/(std::max)()/std::clamp()
+client-qt-desktop\src\ui\playbar\LyricCanvas.cpp:173 DEP-7 qMin/qMax/qBound — use (std::min)()/(std::max)()/std::clamp()
+client-qt-desktop\src\ui\playbar\LyricCanvas.cpp:174 DEP-7 qMin/qMax/qBound — use (std::min)()/(std::max)()/std::clamp()

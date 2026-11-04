@@ -1,0 +1,62 @@
+# ===== Java / Maven / Spring Boot =====
+target/
+*.class
+*.jar
+*.war
+*.iml
+.idea/
+.vscode/
+.mvn/
+!.mvn/wrapper/maven-wrapper.jar
+
+# ===== Node =====
+node_modules/
+npm-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+dist/
+.cache/
+.parcel-cache/
+
+# ===== Vue / Vite =====
+frontend-vue-web/dist/
+frontend-vue-web/.vite/
+
+# ===== Qt / C++ =====
+client-qt-desktop/build/
+client-qt-desktop/cmake-build-*/
+*.exe
+*.dll
+*.obj
+*.pdb
+
+# ===== 微信小程序 =====
+mini-program-wechat/miniprogram_npm/
+mini-program-wechat/dist/
+
+# ===== 环境变量 / 凭证 =====
+.env
+.env.local
+.env.*.local
+*.cookie
+.cookie
+.qq-cookie
+
+# ===== 日志 / 临时 =====
+*.log
+logs/
+tmp/
+temp/
+
+# ===== 系统 =====
+.DS_Store
+Thumbs.db
+
+# ===== 第三方源码（仅参考，不参与构建；Mineradio 以 submodule 引入） =====
+3rdParty/Mineradio/node_modules/
+3rdParty/Mineradio/dist/
+3rdParty/Mineradio/.cookie
+3rdParty/Mineradio/.qq-cookie
+
+# ===== 本地 AI 工具链克隆（非项目源码） =====
+.trae/skills/TraeSkill/

@@ -1,0 +1,108 @@
+# ============================================================
+# SonicCoveradio 统一编排：MySQL / Redis / MinIO / Node 中间层 / SpringBoot
+# 开发环境：docker-compose up -d
+# ============================================================
+version: '3.8'
+
+networks:
+  soniccoveradio-net:
+    driver: bridge
+
+volumes:
+  mysql-data:
+  redis-data:
+  minio-data:
+
+services:
+  # ---------- 业务数据库 ----------
+  mysql:
+    image: mysql:8.0
+    container_name: soniccoveradio-mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: root123
+      MYSQL_DATABASE: vibemusic
+      MYSQL_USER: vibemusic
+      MYSQL_PASSWORD: vibemusic123
+      TZ: Asia/Shanghai
+    ports:
+      - "3306:3306"
+    volumes:
+      - mysql-data:/var/lib/mysql
+      - ../sql:/docker-entrypoint-initdb.d:ro
+    networks: [soniccoveradio-net]
+
+  # ---------- Redis 6.4 + RedisSearch ----------
+  redis:
+    image: redislabs/redisearch:2.8.12
+    container_name: soniccoveradio-redis
+    restart: unless-stopped
+    command: >
+      redis-server
+      --requirepass redis123
+      --save 60 1
+      --appendonly yes
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis-data:/data
+    networks: [soniccoveradio-net]
+
+  # ---------- MinIO 对象存储 ----------
+  minio:
+    image: minio/minio:latest
+    container_name: soniccoveradio-minio
+    restart: unless-stopped
+    command: server /data --console-address ":9001"
+    environment:
+      MINIO_ROOT_USER: vibemusic
+      MINIO_ROOT_PASSWORD: vibemusic123
+    ports:
+      - "9000:9000"
+      - "9001:9001"
+    volumes:
+      - minio-data:/data
+    networks: [soniccoveradio-net]
+
+  # ---------- Node 网易云中间层（仅对内网开放） ----------
+  node-netease-proxy:
+    build:
+      context: ../NeteaseCloudMusicApi
+      dockerfile: Dockerfile
+    container_name: soniccoveradio-netease-proxy
+    restart: unless-stopped
+    environment:
+      NODE_ENV: production
+      PORT: 7000
+      REDIS_HOST: redis
+      REDIS_PORT: 6379
+      REDIS_PASSWORD: redis123
+      NETEASE_COOKIE_ENC_KEY: change-me-in-prod-32bytes
+      RATE_LIMIT_IP_PER_MIN: 120
+      RATE_LIMIT_USER_PER_MIN: 90
+      COOKIE_TTL_SECONDS: 604800
+    ports:
+      - "7000:7000"
+    depends_on: [redis]
+    networks: [soniccoveradio-net]
+
+  # ---------- SpringBoot 后端 ----------
+  backend-springboot:
+    build:
+      context: ../backend-springboot/demo
+      dockerfile: Dockerfile
+    container_name: soniccoveradio-backend
+    restart: unless-stopped
+    environment:
+      SPRING_PROFILES_ACTIVE: prod
+      SPRING_DATASOURCE_URL: jdbc:mysql://mysql:3306/vibemusic?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai
+      SPRING_DATASOURCE_USERNAME: vibemusic
+      SPRING_DATASOURCE_PASSWORD: vibemusic123
+      SPRING_REDIS_HOST: redis
+      SPRING_REDIS_PORT: 6379
+      SPRING_REDIS_PASSWORD: redis123
+      NETEASE_PROXY_BASE_URL: http://node-netease-proxy:7000
+    ports:
+      - "8080:8080"
+    depends_on: [mysql, redis, node-netease-proxy]
+    networks: [soniccoveradio-net]
