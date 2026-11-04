@@ -1,0 +1,110 @@
+{
+  "_comment": "SonicCoveradio Qt 设计令牌源（单一真相源）。与 frontend-vue-web/src/assets/style/variables.scss + theme/{dark,light}.scss 1:1 对齐。修改本文件后需同步更新 theme-light.qss / theme-dark.qss。",
+  "_source_vue": "g:/GitLocal/lzjGlobalVideo/frontend-vue-web/src/assets/style/variables.scss",
+
+  "color": {
+    "brand": {
+      "orange": "#ff6b35",
+      "purple_light": "#9333ea",
+      "purple_dark": "#a855f7",
+      "gradient": "qlineargradient(x1:0 y1:0 x2:1 y2:1, stop:0 #ff6b35, stop:1 #a855f7)",
+      "gradient_soft_light": "qlineargradient(x1:0 y1:0 x2:1 y2:1, stop:0 rgba(255,107,53,0.18), stop:1 rgba(147,51,234,0.18))",
+      "gradient_soft_dark": "qlineargradient(x1:0 y1:0 x2:1 y2:1, stop:0 rgba(255,107,53,0.18), stop:1 rgba(168,85,247,0.18))",
+      "_note_legacy": "#E67F58 / #9164C7 仅作 VIP/Album 标签徽章辅助色，不作主色"
+    },
+    "badge": {
+      "vip_gradient": "qlineargradient(x1:0 y1:0 x2:1 y2:1, stop:0 #F08A60, stop:1 #E67F58)",
+      "album_gradient": "qlineargradient(x1:0 y1:0 x2:1 y2:1, stop:0 #A275D8, stop:1 #9164C7)"
+    },
+    "dark": {
+      "bg": "#0a0710",
+      "bg_elevated": "#14101c",
+      "bg_deep": "#060409",
+      "surface": "rgba(255, 255, 255, 0.045)",
+      "surface_strong": "rgba(255, 255, 255, 0.07)",
+      "surface_hover": "rgba(255, 255, 255, 0.08)",
+      "surface_border": "rgba(255, 255, 255, 0.09)",
+      "text": "#f5f2fa",
+      "text_muted": "#a39bb0",
+      "text_dim": "#6b6478",
+      "accent": "#ff6b35",
+      "accent_soft": "rgba(255, 107, 53, 0.16)",
+      "purple_soft": "rgba(168, 85, 247, 0.18)",
+      "border": "rgba(255, 255, 255, 0.08)",
+      "input_bg": "rgba(255, 255, 255, 0.05)",
+      "input_border": "rgba(255, 255, 255, 0.12)"
+    },
+    "light": {
+      "bg": "#f6f3fb",
+      "bg_elevated": "#ffffff",
+      "bg_deep": "#efeaf6",
+      "surface": "rgba(255, 255, 255, 0.72)",
+      "surface_strong": "rgba(255, 255, 255, 0.88)",
+      "surface_hover": "rgba(255, 255, 255, 0.9)",
+      "surface_border": "rgba(28, 16, 50, 0.08)",
+      "text": "#1a1320",
+      "text_muted": "#5a5266",
+      "text_dim": "#8a8295",
+      "accent": "#ff6b35",
+      "accent_soft": "rgba(255, 107, 53, 0.12)",
+      "purple_soft": "rgba(147, 51, 234, 0.12)",
+      "border": "rgba(28, 16, 50, 0.1)",
+      "input_bg": "rgba(255, 255, 255, 0.8)",
+      "input_border": "rgba(28, 16, 50, 0.14)"
+    }
+  },
+
+  "_radius_scale": "4px-grid based: xs(4) → sm(8) → md(12) → lg(16) → xl(24) → pill(999) — 6 standard tokens replacing 17+ ad-hoc values",
+  "radius": {
+    "xs": "4px",
+    "sm": "8px",
+    "md": "12px",
+    "lg": "16px",
+    "xl": "24px",
+    "pill": "999px"
+  },
+
+  "space": {
+    "1": "4px",
+    "2": "8px",
+    "3": "12px",
+    "4": "16px",
+    "5": "20px",
+    "6": "24px",
+    "8": "32px",
+    "10": "40px",
+    "12": "48px"
+  },
+
+  "shadow": {
+    "dark": {
+      "sm": "0 2px 10px rgba(0, 0, 0, 0.4)",
+      "md": "0 8px 30px rgba(0, 0, 0, 0.45)",
+      "lg": "0 18px 60px rgba(0, 0, 0, 0.55)",
+      "glow": "0 10px 40px rgba(168, 85, 247, 0.28)"
+    },
+    "light": {
+      "sm": "0 2px 10px rgba(40, 20, 70, 0.08)",
+      "md": "0 8px 30px rgba(40, 20, 70, 0.12)",
+      "lg": "0 18px 60px rgba(40, 20, 70, 0.16)",
+      "glow": "0 10px 40px rgba(147, 51, 234, 0.18)"
+    }
+  },
+
+  "layout": {
+    "header_height": "64px",
+    "player_height": "84px",
+    "blur_glass": "18px"
+  },
+
+  "font": {
+    "display": "'Bricolage Grotesque', 'Noto Sans SC', 'Microsoft YaHei UI', system-ui, sans-serif",
+    "body": "'Noto Sans SC', 'Microsoft YaHei UI', system-ui, sans-serif"
+  },
+
+  "motion": {
+    "ease_out": "cubic-bezier(0.22, 0.61, 0.36, 1)",
+    "dur_fast": "0.16s",
+    "dur_base": "0.28s"
+  }
+}
