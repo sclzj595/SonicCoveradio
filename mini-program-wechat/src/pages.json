@@ -1,0 +1,104 @@
+{
+  "pages": [
+    {
+      "path": "pages/home/index",
+      "style": {
+        "navigationBarTitleText": "SonicCoveradio",
+        "navigationStyle": "custom"
+      }
+    },
+    {
+      "path": "pages/search/index",
+      "style": {
+        "navigationBarTitleText": "搜索"
+      }
+    },
+    {
+      "path": "pages/playlists/index",
+      "style": {
+        "navigationBarTitleText": "歌单"
+      }
+    },
+    {
+      "path": "pages/likes/index",
+      "style": {
+        "navigationBarTitleText": "收藏"
+      }
+    },
+    {
+      "path": "pages/playlist-detail/index",
+      "style": {
+        "navigationBarTitleText": "歌单详情"
+      }
+    },
+    {
+      "path": "pages/history/index",
+      "style": {
+        "navigationBarTitleText": "播放历史"
+      }
+    },
+    {
+      "path": "pages/settings/index",
+      "style": {
+        "navigationBarTitleText": "设置"
+      }
+    },
+    {
+      "path": "pages/login/netease/index",
+      "style": {
+        "navigationBarTitleText": "登录",
+        "navigationStyle": "custom"
+      }
+    },
+    {
+      "path": "pages/immersive/index",
+      "style": {
+        "navigationBarTitleText": "沉浸式播放",
+        "navigationStyle": "custom"
+      }
+    }
+  ],
+  "globalStyle": {
+    "navigationBarTextStyle": "white",
+    "navigationBarTitleText": "SonicCoveradio",
+    "navigationBarBackgroundColor": "#000000",
+    "backgroundColor": "#000000"
+  },
+  "tabBar": {
+    "color": "#8e8e93",
+    "selectedColor": "#818cf8",
+    "backgroundColor": "#1c1c1e",
+    "borderStyle": "black",
+    "list": [
+      {
+        "pagePath": "pages/home/index",
+        "text": "首页",
+        "iconPath": "static/images/home.png",
+        "selectedIconPath": "static/images/home-active.png"
+      },
+      {
+        "pagePath": "pages/search/index",
+        "text": "搜索",
+        "iconPath": "static/images/search.png",
+        "selectedIconPath": "static/images/search-active.png"
+      },
+      {
+        "pagePath": "pages/playlists/index",
+        "text": "歌单",
+        "iconPath": "static/images/playlist.png",
+        "selectedIconPath": "static/images/playlist-active.png"
+      },
+      {
+        "pagePath": "pages/likes/index",
+        "text": "收藏",
+        "iconPath": "static/images/heart.png",
+        "selectedIconPath": "static/images/heart-active.png"
+      }
+    ]
+  },
+  "permission": {
+    "scope.userLocation": {
+      "desc": "用于获取位置信息"
+    }
+  }
+}
