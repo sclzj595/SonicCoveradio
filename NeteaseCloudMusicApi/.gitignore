@@ -1,0 +1,19 @@
+# 环境变量
+.env
+.env.local
+
+# 日志
+*.log
+logs/
+
+# Cookie 持久化（多用户改用 Redis，本地不再落盘）
+.cookie
+.cookie-*
+.qq-cookie
+
+# 依赖
+node_modules/
+
+# 编辑器
+.idea/
+.vscode/

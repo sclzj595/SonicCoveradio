@@ -1,0 +1,22 @@
+{
+  "name": "soniccoveradio-netease-proxy",
+  "version": "1.0.0",
+  "description": "SonicCoveradio Node 网易云代理中间层（复用 Mineradio NeteaseCloudMusicApi 加密源码，多用户隔离 + Redis 集中存储 + 7 天 TTL）",
+  "private": true,
+  "main": "app.js",
+  "scripts": {
+    "start": "node app.js",
+    "dev": "node --watch app.js",
+    "test": "node --check app.js"
+  },
+  "engines": {
+    "node": ">=16"
+  },
+  "dependencies": {
+    "NeteaseCloudMusicApi": "^4.32.0",
+    "ioredis": "^5.4.1",
+    "express": "^4.19.2",
+    "pino": "^9.3.2",
+    "pino-pretty": "^11.2.2"
+  }
+}
