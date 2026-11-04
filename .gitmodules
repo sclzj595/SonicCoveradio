@@ -1,0 +1,3 @@
+[submodule "3rdParty/Mineradio"]
+	path = 3rdParty/Mineradio
+	url = https://github.com/XxHuberrr/Mineradio.git
