@@ -1,0 +1,7 @@
+build/
+logs/
+*.o
+*.d
+bin/
+.cache/
+compile_commands.json
