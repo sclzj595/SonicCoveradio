@@ -33,6 +33,9 @@ client-qt-desktop/cmake-build-*/
 # ===== 微信小程序 =====
 mini-program-wechat/miniprogram_npm/
 mini-program-wechat/dist/
+# 本地微信开发者工具配置（含测试号 AppID，勿入库）
+mini-program-wechat/project.config.json
+mini-program-wechat/project.private.config.json
 
 # ===== 环境变量 / 凭证 =====
 .env

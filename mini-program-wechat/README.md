@@ -104,4 +104,6 @@ mini-program-wechat/
 
 ## 启动方式
 
-使用微信开发者工具打开项目目录即可运行开发环境.
+1. 复制 `project.config.example.json` 为 `project.config.json`，填入自己的微信小程序测试号 AppID（该文件与 `project.private.config.json` 已加入 `.gitignore`，不要提交）。
+2. 需要真机/测试号能力时，在本地 `src/manifest.json` 的 `mp-weixin.appid` 填入自己的 AppID（仓库默认留空，勿提交）。
+3. 使用微信开发者工具打开项目目录即可运行开发环境。
